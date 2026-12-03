@@ -1,6 +1,9 @@
-numbers = [1, 2, 3, 4, 5, 6, 7, 8]
-def batch_generator(iterable, size):
-    for i in range(0, len(iterable), size):
-        yield iterable[i:i + size]
-for batch in batch_generator(numbers, 3):
-    print(batch)
+data = {
+    "apple": 1,
+    "banana": 2,
+    "orange": 3
+}
+result = {value: [] for value in data.values()}
+for key, value in data.items():
+    result[value].append(key)
+print(result)
