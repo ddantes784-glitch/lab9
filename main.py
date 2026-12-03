@@ -1,21 +1,15 @@
-logs = [
-    "192.168.1.1 200",
-    "192.168.1.2 404",
-    "192.168.1.1 200",
-    "192.168.1.3 200",
-    "192.168.1.2 200"
-]
-unique_ips = set()
-request_count = {}
-for line in logs:
-    parts = line.split()
-    ip = parts[0]
-    status = parts[1]
-    unique_ips.add(ip)
-    if status == '200':
-        if ip in request_count:
-            request_count[ip] += 1
-        else:
-            request_count[ip] = 1
-print("Уникальные IP:", unique_ips)
-print("Успешные запросы:", request_count)
+def prime_generator():
+    number = 2
+    while True:
+        is_prime = True
+        for i in range(2, number):
+            if number % i == 0:
+                is_prime = False
+                break
+        if is_prime:
+            yield number
+        number += 1
+
+primes = prime_generator()
+for _ in range(20):
+    print(next(primes))
