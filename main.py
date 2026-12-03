@@ -1,13 +1,8 @@
-ips = [
-    "192.168.1.1", "10.0.0.5", "192.168.1.1",
-    "172.16.0.1", "10.0.0.5", "8.8.8.8"
-]
-unique_ips = set(ips)
-
-sorted_ips = sorted(
-    unique_ips,
-    key=lambda ip: tuple(map(int, ip.split('.')))
-)
-print("Уникальные IP:")
-for ip in sorted_ips:
-    print(ip)
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a+b
+fib = fibonacci()
+for i in range(10):
+    print(next(fib))
